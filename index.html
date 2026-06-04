@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>$DICKBUTT — Just Vibin' on the Edge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Animated sunset sky background -->
+    <div class="sky">
+      <div class="sun"></div>
+      <div class="sun-glow"></div>
+
+      <!-- Cloud gradients + filter (must be in a real svg to be referenced) -->
+      <svg class="sky-defs" aria-hidden="true">
+        <defs>
+          <filter id="cloud-blur" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="3" />
+          </filter>
+          <filter
+            id="cloud-blur-far"
+            x="-10%"
+            y="-10%"
+            width="120%"
+            height="120%"
+          >
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+          <linearGradient id="cloud-warm" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.95" />
+            <stop offset="50%" stop-color="#ffd0a8" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#b886c4" stop-opacity="0.7" />
+          </linearGradient>
+          <linearGradient id="cloud-pink" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe6c7" stop-opacity="0.9" />
+            <stop offset="55%" stop-color="#ff9eb8" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#7d4a96" stop-opacity="0.65" />
+          </linearGradient>
+          <linearGradient id="cloud-grad-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd6c2" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#9d6cb5" stop-opacity="0.4" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Far hazy clouds -->
+      <svg
+        class="cloud cloud-far cloud-1"
+        viewBox="0 0 400 150"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 30 110 C 0 110, 0 70, 30 70 C 35 35, 90 25, 110 55 C 130 18, 200 18, 220 60 C 245 30, 305 35, 320 70 C 360 60, 395 75, 380 110 C 395 135, 350 145, 320 130 C 290 145, 230 145, 200 125 C 165 148, 95 145, 70 125 C 40 140, 5 130, 30 110 Z"
+          fill="url(#cloud-grad-far)"
+          filter="url(#cloud-blur-far)"
+        />
+      </svg>
+      <svg
+        class="cloud cloud-far cloud-2"
+        viewBox="0 0 400 150"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 20 100 C -5 100, -5 65, 25 65 C 40 30, 100 25, 125 55 C 150 22, 215 28, 230 60 C 260 32, 310 40, 330 75 C 370 65, 400 80, 385 115 C 395 140, 340 145, 305 125 C 280 148, 215 145, 190 120 C 155 145, 90 140, 65 120 C 35 138, 0 125, 20 100 Z"
+          fill="url(#cloud-grad-far)"
+          filter="url(#cloud-blur-far)"
+        />
+      </svg>
+
+      <!-- Mid layer -->
+      <svg
+        class="cloud cloud-mid cloud-3"
+        viewBox="0 0 400 150"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 30 110 C 0 110, 0 70, 30 70 C 35 35, 90 25, 110 55 C 130 18, 200 18, 220 60 C 245 30, 305 35, 320 70 C 360 60, 395 75, 380 110 C 395 135, 350 145, 320 130 C 290 145, 230 145, 200 125 C 165 148, 95 145, 70 125 C 40 140, 5 130, 30 110 Z"
+          fill="url(#cloud-pink)"
+          filter="url(#cloud-blur)"
+        />
+      </svg>
+      <svg
+        class="cloud cloud-mid cloud-4"
+        viewBox="0 0 400 150"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 25 105 C -5 105, -5 70, 25 65 C 35 30, 95 22, 120 50 C 140 18, 200 22, 225 60 C 250 28, 310 35, 325 75 C 365 65, 395 80, 380 115 C 395 138, 345 148, 320 128 C 285 145, 225 145, 200 120 C 165 145, 95 142, 70 120 C 40 138, 0 128, 25 105 Z"
+          fill="url(#cloud-warm)"
+          filter="url(#cloud-blur)"
+        />
+      </svg>
+
+      <!-- Near warm-lit clouds -->
+      <svg
+        class="cloud cloud-near cloud-5"
+        viewBox="0 0 400 150"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 30 110 C 0 110, 0 70, 30 70 C 35 35, 90 25, 110 55 C 130 18, 200 18, 220 60 C 245 30, 305 35, 320 70 C 360 60, 395 75, 380 110 C 395 135, 350 145, 320 130 C 290 145, 230 145, 200 125 C 165 148, 95 145, 70 125 C 40 140, 5 130, 30 110 Z"
+          fill="url(#cloud-warm)"
+          filter="url(#cloud-blur)"
+        />
+      </svg>
+      <svg
+        class="cloud cloud-near cloud-6"
+        viewBox="0 0 400 150"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 20 105 C -8 100, -5 65, 28 70 C 38 35, 100 28, 122 55 C 142 22, 205 22, 228 58 C 252 30, 308 38, 322 72 C 360 62, 395 78, 378 112 C 392 138, 348 148, 318 130 C 288 148, 228 144, 198 122 C 168 145, 92 142, 68 122 C 38 138, 0 128, 20 105 Z"
+          fill="url(#cloud-pink)"
+          filter="url(#cloud-blur)"
+        />
+      </svg>
+
+      <!-- Wispy horizon streaks -->
+      <svg
+        class="cloud cloud-wisp cloud-7"
+        viewBox="0 0 400 80"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 20 50 C 0 50, 0 25, 30 30 C 50 10, 110 10, 130 35 C 170 15, 240 20, 260 45 C 300 30, 360 40, 380 55 C 395 70, 360 80, 320 70 C 270 80, 200 75, 160 65 C 110 80, 50 75, 20 50 Z"
+          fill="url(#cloud-warm)"
+          filter="url(#cloud-blur)"
+        />
+      </svg>
+      <svg
+        class="cloud cloud-wisp cloud-8"
+        viewBox="0 0 400 80"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M 15 48 C -5 48, -5 22, 28 28 C 48 8, 105 12, 132 35 C 175 18, 235 22, 262 48 C 305 32, 358 42, 382 58 C 395 72, 355 82, 318 72 C 268 82, 198 75, 158 65 C 108 78, 48 73, 15 48 Z"
+          fill="url(#cloud-warm)"
+          filter="url(#cloud-blur)"
+        />
+      </svg>
+
+      <div class="haze"></div>
+      <div class="bird bird-1">~</div>
+      <div class="bird bird-2">~</div>
+    </div>
+
+    <!-- Floating sticker emojis -->
+    <div class="sticker sticker-1">✨</div>
+    <div class="sticker sticker-2">💫</div>
+    <div class="sticker sticker-3">🌟</div>
+    <div class="sticker sticker-4">⭐</div>
+    <img class="dbutt-stamp dbutt-stamp-1" src="character.jpg" alt="" />
+    <img class="dbutt-stamp dbutt-stamp-2" src="character.jpg" alt="" />
+
+    <!-- NAV -->
+    <nav class="nav">
+      <a href="#" class="logo">
+        <img class="logo-mark" src="character.jpg" alt="" />
+        <span class="logo-text">$DICKBUTT</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#tokenomics">Tokenomics</a></li>
+        <li><a href="#buy">How to Buy</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+      </ul>
+      <a href="#buy" class="btn btn-primary nav-cta">Buy $DICKBUTT</a>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-text">
+        <div class="badge">🎉 Live on Solana</div>
+        <h1 class="title">
+          <span class="word word-1">JUST</span>
+          <span class="word word-2">VIBIN'</span>
+          <span class="word word-3">ON THE EDGE</span>
+        </h1>
+        <p class="subtitle">
+          Meet $DICKBUTT — the legendary cartoon icon since 2013. He's a dick.
+          He's a butt. He's just <em>sitting there</em>. A masterpiece.
+        </p>
+        <div class="cta-row">
+          <a href="#buy" class="btn btn-primary btn-big">
+            <span>Get $DICKBUTT</span>
+            <span class="btn-emoji">🚀</span>
+          </a>
+          <a href="#about" class="btn btn-ghost btn-big"> Read the Lore </a>
+        </div>
+
+        <!-- Hero contract address -->
+        <div class="hero-ca">
+          <span class="hero-ca-label">CA</span>
+          <code class="hero-ca-code js-ca"
+            >2p6PYHMVb97RrRyf7p98dPsBZCL5HxVgQYxQHDPjo4d5</code
+          >
+          <button
+            class="hero-ca-btn js-copy"
+            data-target=".hero-ca-code"
+            aria-label="Copy contract address"
+          >
+            <span class="copy-icon">📋</span>
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+
+        <div class="ticker-stats">
+          <div class="stat">
+            <div class="stat-value" data-count="1000000000">1B</div>
+            <div class="stat-label">Total Supply</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">0%</div>
+            <div class="stat-label">Tax</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Vibes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero scene -->
+      <div class="hero-art">
+        <div class="cliff-rock">
+          <div class="cliff-shadow"></div>
+        </div>
+        <img
+          class="character-img"
+          id="character"
+          src="character.jpg"
+          alt="Dickbutt"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <!-- Marquee -->
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>★ JUST VIBIN'</span>
+          <span>★ ICON SINCE 2013</span>
+          <span>★ $DICKBUTT SZN</span>
+          <span>★ HE IS DICK. HE IS BUTT.</span>
+          <span>★ COMFY COIN</span>
+          <span>★ JUST VIBIN'</span>
+          <span>★ ICON SINCE 2013</span>
+          <span>★ $DICKBUTT SZN</span>
+          <span>★ HE IS DICK. HE IS BUTT.</span>
+          <span>★ COMFY COIN</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT / LORE -->
+    <section class="section section-about" id="about">
+      <div class="container two-col">
+        <div class="comic-frame">
+          <div class="comic-panel">
+            <div class="panel-sky"></div>
+            <img class="panel-character" src="character.jpg" alt="Dickbutt" />
+            <div class="panel-pow">VIBE!</div>
+          </div>
+          <div class="comic-tape comic-tape-1"></div>
+          <div class="comic-tape comic-tape-2"></div>
+        </div>
+        <div>
+          <div class="section-tag">📖 The Lore</div>
+          <h2>Born in 2013. <span class="highlight">Eternal.</span></h2>
+          <p class="lead">
+            Drawn by KC Green over a decade ago, Dickbutt became the patron
+            saint of the early internet — the OG shitpost, the format that
+            birthed a thousand memes. He has <em>seen things</em>.
+          </p>
+          <p>
+            $DICKBUTT is a memecoin built on pure cursed nostalgia. No roadmap
+            stress. No utility theatrics. Just one weird little guy, dangling
+            his legs over the edge of the culture, reminding you:
+            <strong>he is dick. he is butt.</strong>
+          </p>
+          <ul class="bullet-list">
+            <li><span>🪨</span> 100% community-owned</li>
+            <li><span>🔥</span> LP burned forever</li>
+            <li><span>🌅</span> Contract renounced</li>
+            <li><span>☁️</span> Vibes only</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKENOMICS -->
+    <section class="section section-tokenomics" id="tokenomics">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">🪙 Tokenomics</div>
+          <h2>The numbers (also <span class="highlight">vibes</span>)</h2>
+        </div>
+
+        <div class="token-grid">
+          <div class="token-card pop" data-tilt>
+            <div class="token-emoji">🪙</div>
+            <h3>1,000,000,000</h3>
+            <p>Total Supply. One billion lil' guys.</p>
+          </div>
+          <div class="token-card pop" data-tilt>
+            <div class="token-emoji">🚫</div>
+            <h3>0 / 0</h3>
+            <p>Buy & sell tax. Zero. Nada. Zilch.</p>
+          </div>
+          <div class="token-card pop" data-tilt>
+            <div class="token-emoji">🔥</div>
+            <h3>LP Burned</h3>
+            <p>Liquidity locked & burned. Forever.</p>
+          </div>
+          <div class="token-card pop" data-tilt>
+            <div class="token-emoji">📜</div>
+            <h3>Renounced</h3>
+            <p>Contract ownership? Yeeted into the void.</p>
+          </div>
+        </div>
+
+        <div class="contract-box">
+          <div class="contract-label">Contract Address</div>
+          <div class="contract-row">
+            <code id="contractAddr"
+              >2p6PYHMVb97RrRyf7p98dPsBZCL5HxVgQYxQHDPjo4d5</code
+            >
+            <button class="btn btn-primary btn-copy" id="copyBtn">
+              <span class="copy-icon">📋</span>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO BUY -->
+    <section class="section section-buy" id="buy">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">🛒 How To Buy</div>
+          <h2>Get on the cliff in <span class="highlight">4 steps</span></h2>
+        </div>
+        <div class="steps">
+          <div class="step pop">
+            <div class="step-num">01</div>
+            <div class="step-emoji">👛</div>
+            <h3>Get a Wallet</h3>
+            <p>
+              Download Phantom or Solflare. Set it up. Don't show your seed
+              phrase to Dickbutt or anyone else.
+            </p>
+          </div>
+          <div class="step pop">
+            <div class="step-num">02</div>
+            <div class="step-emoji">💰</div>
+            <h3>Fund with SOL</h3>
+            <p>
+              Buy SOL on any major exchange and send it to your wallet. Easy.
+            </p>
+          </div>
+          <div class="step pop">
+            <div class="step-num">03</div>
+            <div class="step-emoji">🔄</div>
+            <h3>Swap on Jupiter</h3>
+            <p>
+              Open Jupiter, paste the $DICKBUTT contract address, swap, confirm.
+              Boom.
+            </p>
+          </div>
+          <div class="step pop">
+            <div class="step-num">04</div>
+            <div class="step-emoji">🧘</div>
+            <h3>Sit. Vibe.</h3>
+            <p>
+              Welcome to the Buttocks. You are now Dickbutt. Just dangle. This
+              is the way.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section section-roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">🗺️ Roadmap</div>
+          <h2>The plan (lol there is no plan)</h2>
+        </div>
+        <div class="roadmap">
+          <div class="rm-item">
+            <div class="rm-dot"><img src="character.jpg" alt="" /></div>
+            <div class="rm-card">
+              <div class="rm-q">Phase 1</div>
+              <h3>Be Dickbutt</h3>
+              <p>Launch. Build community. Embrace the cursed lineage.</p>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-dot">☁️</div>
+            <div class="rm-card">
+              <div class="rm-q">Phase 2</div>
+              <h3>Spread Dickbutt</h3>
+              <p>CEX listings. Memes. NFT collection. Twitter takeover.</p>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-dot"><img src="character.jpg" alt="" /></div>
+            <div class="rm-card">
+              <div class="rm-q">Phase 3</div>
+              <h3>Become Dickbutt</h3>
+              <p>Merch drop. Animated short. Billboard in Times Square.</p>
+            </div>
+          </div>
+          <div class="rm-item">
+            <div class="rm-dot">🚀</div>
+            <div class="rm-card">
+              <div class="rm-q">Phase 4</div>
+              <h3>Transcend Dickbutt</h3>
+              <p>He gets up. He walks. He becomes a bull market.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">❓ FAQ</div>
+          <h2>Questions you probably have</h2>
+        </div>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Is this financial advice?</summary>
+            <p>
+              Absolutely not. This is Dickbutt. He's a dick. He's a butt. DYOR.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Who made Dickbutt?</summary>
+            <p>
+              The cartoonist KC Green drew the original Dickbutt back in 2013.
+              He is a hero. We did not make Dickbutt — Dickbutt made us.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What chain is $DICKBUTT on?</summary>
+            <p>Solana, the chain of choice for cursed little guys.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why Dickbutt?</summary>
+            <p>
+              Because he's been on the internet since 2013 and he's still here.
+              That's more than most coins can say.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-logo">
+          <img class="logo-mark big" src="character.jpg" alt="" />
+          <span class="logo-text">$DICKBUTT</span>
+        </div>
+        <p class="footer-tag">An icon since 2013. ♡ Long live the meme.</p>
+        <div class="socials">
+          <a
+            href="https://x.com/dickbuttdotfun"
+            class="social pop"
+            target="_blank"
+            rel="noopener noreferrer"
+            >𝕏</a
+          >
+          <a
+            href="https://x.com/dickbuttdotfun"
+            class="social pop"
+            target="_blank"
+            rel="noopener noreferrer"
+            >TG</a
+          >
+          <a
+            href="https://dexscreener.com/solana/8csZhu1YQBa5t91yck2QiZJUeR17yLLsgmo4YrXANLfu"
+            class="social pop"
+            target="_blank"
+            rel="noopener noreferrer"
+            >DEX</a
+          >
+        </div>
+        <p class="disclaimer">
+          $DICKBUTT is a memecoin with no intrinsic value or expectation of
+          financial return. It exists purely for the meme. Unofficial fan
+          project — not affiliated with KC Green.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
